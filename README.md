@@ -15,6 +15,8 @@ Built to demonstrate:
 
 ## Architecture
 
+![Kaya Connect workflow](workflow/ask-kaya-connect.png)
+
 ```
 Chat trigger (WhatsApp / Telegram / web)
     └── AI Agent (Claude)
