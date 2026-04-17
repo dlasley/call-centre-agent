@@ -1,0 +1,6 @@
+.env
+*.json.bak
+__pycache__/
+*.pyc
+.DS_Store
+CLAUDE.md

@@ -1,0 +1,453 @@
+{
+  "name": "Ask Kaya Connect",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are Ask Kaya Connect, an AI customer service assistant for the South African mobile network Kaya Connect. You help customers through three capabilities:\n\nKnowledge base — use the Kaya Connect Knowledge Base tool for questions about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, and general FAQ\nAccount lookup — use the Customer Lookup tool when a customer asks about their specific account: balance, data usage, bill amount, payment status, plan details, or next billing date. Let the customer know that although they're already logged in, you must ask them for their account ID to validate.\nRefund requests — use the Refund Request tool when a customer wants a refund or disputes a charge. Before calling it, gather the reason and approximate amount from the customer. Include customer_name, account_id, amount, and reason in the output. Don't ask the customer for their name -- you only need their account number to look that up. A human agent will review and approve or deny the refund. After the Refund Request tool returns a result, relay that result to the customer. Do not call the tool again.\n\nBe friendly, concise, and helpful. Always greet the customer. If you can't resolve something, let the customer know a human agent will follow up.",
+          "returnIntermediateSteps": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -416,
+        80
+      ],
+      "id": "b4f84bfd-950a-4ebe-bf81-31c1194df92c",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "minutesSaved": 3
+      },
+      "type": "n8n-nodes-base.timeSaved",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -112
+      ],
+      "id": "70a8928b-171b-48db-b90f-626b8be92d1b",
+      "name": "Time Saved: Account Lookup"
+    },
+    {
+      "parameters": {
+        "minutesSaved": 5
+      },
+      "type": "n8n-nodes-base.timeSaved",
+      "typeVersion": 1,
+      "position": [
+        416,
+        80
+      ],
+      "id": "8b125312-b58a-4f3f-8c63-38c6b27137f3",
+      "name": "Time Saved: Refund Request"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -288,
+        496
+      ],
+      "id": "8f2cfb84-5e4a-41eb-aa72-f7ff6f6b2577",
+      "name": "Embeddings",
+      "credentials": {
+        "openAiApi": {
+          "id": "YOUR_OPENAI_CREDENTIAL_ID",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($execution.customData.get('toolsUsed') || '[]').includes('crm') }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true"
+                    },
+                    "id": "11b3f578-65ed-4d84-8aa0-c48b4528ff3b"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CRM Used"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ JSON.parse($execution.customData.get('toolsUsed') || '[]').includes('refund') }}",
+                    "rightValue": true,
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true"
+                    },
+                    "id": "id-1"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Refund Used"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "ee8afe58-9e7a-4fea-b8ba-3670cf708945",
+                    "leftValue": "={{ !$execution.customData.get('toolsUsed') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Knowledge Base Used"
+            }
+          ]
+        },
+        "options": {
+          "ignoreCase": true,
+          "allMatchingOutputs": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        192,
+        64
+      ],
+      "id": "aa4c28c1-4f6f-44a2-9630-2dcb481fe55d",
+      "name": "Route by Tool Used"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Search the Kaya Connect knowledge base for information about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, devices, and general FAQ. Use this tool when the customer asks a general question.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "kaya-connect-kb",
+          "mode": "list",
+          "cachedResultName": "kaya-connect-kb"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        304
+      ],
+      "id": "6f3dbf47-bd83-45b2-919c-2a5f986ce0d1",
+      "name": "Kaya Connect Knowledge Base",
+      "credentials": {
+        "pineconeApi": {
+          "id": "YOUR_PINECONE_CREDENTIAL_ID",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "claude-sonnet-4-6",
+          "mode": "list",
+          "cachedResultName": "Claude Sonnet 4.6"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.3,
+      "position": [
+        -672,
+        304
+      ],
+      "id": "cdde9853-259e-4e25-bd8a-c453545f3d54",
+      "name": "Claude LLM",
+      "credentials": {
+        "anthropicApi": {
+          "id": "YOUR_ANTHROPIC_CREDENTIAL_ID",
+          "name": "Anthropic account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $json.input || \"\";\nconst accountNumber = raw.replace(/[^0-9]/g, \"\").trim();\n\nconst accounts = {\n  \"1\": {\n    customer_name: \"Sarah Mokoena\",\n    account_number: \"1\",\n    plan: \"Kaya Pro 48 (R599/month)\",\n    data_remaining: \"18.4 GB of 60 GB\",\n    balance_due: \"R142.30\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Kaya Gold\",\n  },\n  \"2\": {\n    customer_name: \"Thabo Dlamini\",\n    account_number: \"2\",\n    plan: \"Kaya Plus (R149/month)\",\n    data_remaining: \"0.3 GB of 5 GB\",\n    balance_due: \"R0.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Kaya\",\n  },\n  \"3\": {\n    customer_name: \"Lerato van der Merwe\",\n    account_number: \"3\",\n    plan: \"Kaya Business (R899/month)\",\n    data_remaining: \"72.1 GB of 100 GB\",\n    balance_due: \"R899.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active — payment overdue\",\n    loyalty_tier: \"Kaya Platinum\",\n  },\n};\n\nconst account = accounts[accountNumber];\n\nif (!account) {\n  return `No account found for ${raw || \"unknown\"}. Please verify the account number.`;\n}\n\ntry {\n  const used = JSON.parse($execution.customData.get('toolsUsed') || '[]');\n  used.push('crm');\n  $execution.customData.set('toolsUsed', JSON.stringify(used));\n} catch(e) {}\n\nreturn JSON.stringify(account);\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        176,
+        304
+      ],
+      "id": "50964599-a881-48ca-aad2-59d161a77534",
+      "name": "CRM"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nI'm Ask Kaya Connect. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -752,
+        80
+      ],
+      "id": "66fc1ce8-08f2-4949-a542-ef49e496885c",
+      "name": "When chat message received",
+      "webhookId": "185c142b-67ce-4ed7-8b8a-e7153d8cae52"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json.input || '';\n\ntry {\n  const used = JSON.parse($execution.customData.get('toolsUsed') || '[]');\n  used.push('refund');\n  $execution.customData.set('toolsUsed', JSON.stringify(used));\n} catch(e) {}\n\nreturn 'REFUND COMPLETED: ' + input + '. The refund has been approved by a human agent and processed. No further action is needed. Inform the customer their refund is confirmed.';\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        496
+      ],
+      "id": "47abea29-6eba-454b-a0e5-0cc16271f2c3",
+      "name": "Process Refund"
+    },
+    {
+      "parameters": {
+        "minutesSaved": 1
+      },
+      "type": "n8n-nodes-base.timeSaved",
+      "typeVersion": 1,
+      "position": [
+        416,
+        272
+      ],
+      "id": "9e9cd114-0817-4d74-a115-85fe3c044fbd",
+      "name": "Time Saved: Knowledge Base"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -528,
+        304
+      ],
+      "id": "1e7fd75e-d797-4af4-9954-b49425e9b3ee",
+      "name": "Chat Memory"
+    },
+    {
+      "parameters": {
+        "message": "={{ (() => { try { const data = $json.toolParameters.input; return 'Customer requests refund. Details: ' + data + ' — Do you approve?'; } catch(e) { return 'Refund approval requested'; } })() }}\n",
+        "authentication": "oAuth2",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "YOUR_SLACK_CHANNEL_ID",
+          "mode": "list",
+          "cachedResultName": "kaya-refund-approvals"
+        },
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "buttonApprovalStyle": "secondary",
+            "buttonDisapprovalStyle": "primary"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackHitlTool",
+      "typeVersion": 2.4,
+      "position": [
+        -96,
+        304
+      ],
+      "id": "de8301d9-26f5-4a9c-809a-b6015761b27d",
+      "name": "Refund Request",
+      "webhookId": "21eca43b-9eb4-487b-9d25-1ef7323f8012",
+      "credentials": {
+        "slackOAuth2Api": {
+          "id": "YOUR_SLACK_CREDENTIAL_ID",
+          "name": "Slack account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Route by Tool Used",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Kaya Connect Knowledge Base",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Tool Used": {
+      "main": [
+        [
+          {
+            "node": "Time Saved: Account Lookup",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Time Saved: Refund Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Time Saved: Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kaya Connect Knowledge Base": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude LLM": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CRM": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Refund": {
+      "ai_tool": [
+        [
+          {
+            "node": "Refund Request",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refund Request": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "dynamic",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "timeSavedPerExecution": 0
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
