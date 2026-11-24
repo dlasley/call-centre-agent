@@ -83,6 +83,13 @@ cd kb
 OPENAI_API_KEY=sk-...  PINECONE_API_KEY=pcsk-...  python3 generate_kb.py --upload
 ```
 
+The script reads both keys from the environment. If you keep them in Infisical instead, run `infisical init` once in the repo root (it writes a gitignored `.infisical.yaml`), then:
+
+```bash
+cd kb
+infisical run --env=prod -- python3 generate_kb.py --upload
+```
+
 This creates a serverless Pinecone index named `kaya-connect-kb`.
 
 ```bash
