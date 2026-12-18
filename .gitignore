@@ -6,3 +6,7 @@ __pycache__/
 CLAUDE.md
 .infisical.yaml
 .infisical.json
+
+# Maintainer-local progress notes
+.private/
+/PROGRESS.md
