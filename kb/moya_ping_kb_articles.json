@@ -33,7 +33,7 @@
     "id": 6,
     "category": "billing",
     "title": "Moya Ping Payment Methods and Auto-Pay",
-    "content": "Moya Ping supports the following payment methods: Debit order (set up via app or in-store), credit/debit card (Visa, Mastercard, American Express), EFT to Moya Ping account FNB 62847391056 branch code 250655, and cash payments at any Pick n Pay, Shoprite, or Checkers using your Moya Ping account number. Auto-pay can be enabled in the app under Settings > Payment. A 2% discount applies to all debit order payments."
+    "content": "Moya Ping supports the following payment methods: Debit order (set up via app or in-store), credit/debit card (Visa, Mastercard, American Express), EFT to Moya Ping account at Example Bank, account number 0000000000, branch code 000000, and cash payments at any Pick n Pay, Shoprite, or Checkers using your Moya Ping account number. Auto-pay can be enabled in the app under Settings > Payment. A 2% discount applies to all debit order payments."
   },
   {
     "id": 7,
