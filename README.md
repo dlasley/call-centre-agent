@@ -2,7 +2,7 @@
 
 A production-pattern agentic customer service chat workflow built on [n8n](https://n8n.io). Users interact via a chat interface and are routed across three distinct capabilities — knowledge base search, account lookup, and refund requests — based on the nature of their question. Refund requests are held for human approval via Slack before the customer is notified of an outcome.
 
-The fictional customer is **Kaya Connect** — a South African mobile network operator.
+The fictional customer is **Moya Ping** — a South African mobile network operator.
 
 Built to demonstrate:
 
@@ -15,7 +15,7 @@ Built to demonstrate:
 
 ## Architecture
 
-![Kaya Connect workflow](workflow/ask-kaya-connect.png)
+![Moya Ping workflow](workflow/ask-moya-ping.png)
 
 ```
 Chat trigger (WhatsApp / Telegram / web)
@@ -90,11 +90,11 @@ cd kb
 infisical run --env=prod -- python3 generate_kb.py --upload
 ```
 
-This creates a serverless Pinecone index named `kaya-connect-kb`.
+This creates a serverless Pinecone index named `moya-ping-kb`.
 
 ```bash
 # Options
---index kaya-connect-kb   # index name (must match n8n credential config)
+--index moya-ping-kb   # index name (must match n8n credential config)
 --cloud aws               # aws | gcp | azure
 --region us-east-1        # must be valid for the chosen cloud
 --model text-embedding-3-small
@@ -104,7 +104,7 @@ This creates a serverless Pinecone index named `kaya-connect-kb`.
 
 1. Open your n8n instance
 2. Go to **Workflows** > **Import from file**
-3. Select `workflow/ask-kaya-connect.json`
+3. Select `workflow/ask-moya-ping.json`
 4. Wire up credentials (see below)
 
 ### 3. Configure credentials
@@ -115,7 +115,7 @@ The workflow uses four credential types. All placeholder IDs in the JSON (`YOUR_
 |------------|---------|-------|
 | Anthropic API | Claude LLM node | Swap for a different LLM of your choice |
 | OpenAI API | Embeddings node | Required (or equivalent) for Pinecone vector search |
-| Pinecone API | Knowledge Base node | Set index name to `kaya-connect-kb` |
+| Pinecone API | Knowledge Base node | Set index name to `moya-ping-kb` |
 | Slack OAuth2 | Refund Request (HITL) | Requires a Slack app with `chat:write` and incoming webhook; set channel to your approval channel |
 
 ### 4. Activate and test
@@ -131,39 +131,39 @@ The workflow uses four credential types. All placeholder IDs in the JSON (`YOUR_
 
 The mock CRM contains three hardcoded accounts for testing. Reference them by account number.
 
-> **Design note:** The agent assumes the user is already authenticated via the Kaya Connect support portal. Rather than asking an anonymous session to volunteer an account number, the agent requests it as an identity verification step — confirming the caller matches the authenticated session before acting on any account data. 
+> **Design note:** The agent assumes the user is already authenticated via the Moya Ping support portal. Rather than asking an anonymous session to volunteer an account number, the agent requests it as an identity verification step — confirming the caller matches the authenticated session before acting on any account data. 
 
 ### Account 1 — Sarah Mokoena
-- **Plan:** Kaya Pro 48 (R599/month) · **Loyalty tier:** Kaya Gold
+- **Plan:** Moya Pro 48 (R599/month) · **Loyalty tier:** Moya Gold
 - **Data:** 18.4 GB remaining of 60 GB · **Balance due:** R142.30
 
 **Example session — data usage query:**
 > **User:** Hi, I'd like to check my remaining data.
 > **Agent:** I can help with that. To verify your identity, could you please confirm your account number?
 > **User:** It's 1.
-> **Agent:** Thank you, Sarah. You're on the Kaya Pro 48 plan and currently have **18.4 GB** remaining out of your 60 GB monthly allowance. Your next billing date is 1 April. Is there anything else I can help you with?
+> **Agent:** Thank you, Sarah. You're on the Moya Pro 48 plan and currently have **18.4 GB** remaining out of your 60 GB monthly allowance. Your next billing date is 1 April. Is there anything else I can help you with?
 
 ---
 
 ### Account 2 — Thabo Dlamini
-- **Plan:** Kaya Plus (R149/month) · **Loyalty tier:** Kaya
+- **Plan:** Moya Plus (R149/month) · **Loyalty tier:** Moya
 - **Data:** 0.3 GB remaining of 5 GB · **Balance due:** R0.00
 
 **Example session — low data / upgrade prompt:**
 > **User:** I keep running out of data every month.
 > **Agent:** I can look into that for you. To verify your identity, could you please confirm your account number?
 > **User:** 2.
-> **Agent:** Thank you, Thabo. You're on the Kaya Plus plan and you're nearly out of data this month — only **0.3 GB** remaining. I can walk you through our higher-tier plans or help you add a top-up bundle. Which would you prefer?
+> **Agent:** Thank you, Thabo. You're on the Moya Plus plan and you're nearly out of data this month — only **0.3 GB** remaining. I can walk you through our higher-tier plans or help you add a top-up bundle. Which would you prefer?
 
 ---
 
 ### Account 3 — Lerato van der Merwe
-- **Plan:** Kaya Business (R899/month) · **Loyalty tier:** Kaya Platinum
+- **Plan:** Moya Business (R899/month) · **Loyalty tier:** Moya Platinum
 - **Data:** 72.1 GB remaining of 100 GB · **Balance due:** R899.00 (overdue)
 
 **Example session — general query → KB lookup → refund request:**
 > **User:** Hi, what's your refund policy?
-> **Agent:** *(LLM Tool)* Happy to help. Generally, Kaya Connect reviews refund requests within 5–7 business days. Would you like me to look up the full policy details?
+> **Agent:** *(LLM Tool)* Happy to help. Generally, Moya Ping reviews refund requests within 5–7 business days. Would you like me to look up the full policy details?
 > **User:** Yes please.
 > **Agent:** *(KB Tool)* According to our policy, refunds are applicable for duplicate charges, billing errors, and unused bundle portions cancelled within the cooling-off period. Approved refunds are credited within 3–5 business days. Is there something specific on your account you'd like to raise?
 > **User:** Yes — I think I was double-charged last month and I'd like to request a refund.
@@ -179,7 +179,7 @@ The mock CRM contains three hardcoded accounts for testing. Reference them by ac
 
 **Replace the mock CRM:** The Customer Lookup tool is a Code node with three hardcoded accounts. Replace the `accounts` object with a live HTTP Request node pointing at your CRM API.
 
-**Add more KB articles:** Edit `kb/kaya_connect_kb_articles.json` and re-run `generate_kb.py --upload`. The script upserts by ID so existing vectors are overwritten cleanly.
+**Add more KB articles:** Edit `kb/moya_ping_kb_articles.json` and re-run `generate_kb.py --upload`. The script upserts by ID so existing vectors are overwritten cleanly.
 
 **Scale the HITL channel:** The Slack HITL node posts to a single channel. For high volume, add a Switch node before the HITL node to route to appropriate medium/channel by refund amount or category.
 

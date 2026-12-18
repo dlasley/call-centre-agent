@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1,
+    "category": "plans",
+    "title": "Moya Ping Prepaid Plans Overview",
+    "content": "Moya Ping offers three prepaid plans: Moya Starter (R49/month, 1GB data, 60 min calls), Moya Plus (R149/month, 5GB data, 200 min calls), and Moya Ultra (R299/month, 15GB data, unlimited calls). All prepaid plans include free WhatsApp messaging. Data top-ups are available at R10/100MB, R29/500MB, and R59/1GB. Unused data rolls over for 30 days on Plus and Ultra plans."
+  },
+  {
+    "id": 2,
+    "category": "plans",
+    "title": "Moya Ping Contract Plans",
+    "content": "Moya Ping contract plans are available on 12-month and 24-month terms. Contract options include: Moya Pro 24 (R399/month, 30GB data, unlimited calls), Moya Pro 48 (R599/month, 60GB data, unlimited calls, 10GB roaming), and Moya Business (R899/month, 100GB data, unlimited calls, 20GB roaming, priority support). All contract plans include a free SIM and free delivery. Early termination fees apply: remaining months x 75% of monthly fee."
+  },
+  {
+    "id": 3,
+    "category": "plans",
+    "title": "Moya Ping Data Bundle Add-Ons",
+    "content": "Additional data bundles can be purchased anytime via the Moya Ping app, USSD (*123#), or WhatsApp. Night Owl bundles (valid 11pm-6am): 2GB for R19, 5GB for R39. Weekend bundles (Fri 6pm - Mon 6am): 3GB for R29, 10GB for R69. Once-off data: 1GB R59, 5GB R149, 10GB R249, 30GB R499. Social media bundles (WhatsApp, Facebook, TikTok): 1GB for R15, 5GB for R49."
+  },
+  {
+    "id": 4,
+    "category": "plans",
+    "title": "Moya Ping Family Plans",
+    "content": "Moya Ping Family allows up to 5 SIMs on a shared data pool. Family Starter: R499/month for 40GB shared. Family Plus: R799/month for 80GB shared. Family Ultra: R1199/month for 150GB shared. The primary account holder manages data allocation per SIM via the Moya Ping app. Each additional SIM costs R0 on Family plans. Parental controls available for child SIMs including content filtering and spend limits."
+  },
+  {
+    "id": 5,
+    "category": "billing",
+    "title": "Understanding Your Moya Ping Bill",
+    "content": "Your Moya Ping bill is generated on the 1st of each month and due by the 15th. Payment methods accepted: debit order, credit card, EFT, and cash at Pick n Pay, Shoprite, and Checkers. Your bill includes: base plan fee, any add-on bundles, out-of-bundle usage charges, and VAT at 15%. View your bill in the Moya Ping app under My Account > Billing. For billing queries, ask Ask Moya Ping via WhatsApp, Telegram, or web chat -- it can explain any line item on your bill and help resolve discrepancies."
+  },
+  {
+    "id": 6,
+    "category": "billing",
+    "title": "Moya Ping Payment Methods and Auto-Pay",
+    "content": "Moya Ping supports the following payment methods: Debit order (set up via app or in-store), credit/debit card (Visa, Mastercard, American Express), EFT to Moya Ping account FNB 62847391056 branch code 250655, and cash payments at any Pick n Pay, Shoprite, or Checkers using your Moya Ping account number. Auto-pay can be enabled in the app under Settings > Payment. A 2% discount applies to all debit order payments."
+  },
+  {
+    "id": 7,
+    "category": "billing",
+    "title": "Moya Ping Spend Limits and Bill Shock Protection",
+    "content": "Moya Ping automatically applies bill shock protection on all accounts. Default out-of-bundle spend limit is R200/month. You can adjust this from R0 to R1000 in the Moya Ping app under Settings > Spend Control. When you reach 80% and 100% of your limit, you'll receive an SMS notification. Once the limit is reached, data is throttled to 256kbps rather than cut off completely. Voice calls and SMS continue to work normally."
+  },
+  {
+    "id": 8,
+    "category": "network",
+    "title": "Moya Ping 4G/5G Network Coverage",
+    "content": "Moya Ping operates South Africa's fastest-growing 4G and 5G network. 4G LTE coverage: 94% of urban areas, 78% of suburban areas, 45% of rural areas. 5G coverage: Available in Johannesburg CBD, Sandton, Cape Town CBD, Waterfront, Durban beachfront, and Pretoria central. 5G expansion planned for Stellenbosch, Bloemfontein, and Port Elizabeth by Q2 2026. Check coverage at moyaping.example/coverage or in the app under Network > Coverage Map."
+  },
+  {
+    "id": 9,
+    "category": "network",
+    "title": "Moya Ping Network Troubleshooting",
+    "content": "If you're experiencing network issues: 1) Toggle airplane mode on/off. 2) Restart your device. 3) Check for outages at moyaping.example/status or ask Ask Moya Ping 'is there an outage in my area?' 4) Ensure your APN is set correctly: APN name: moyaping, APN: internet.moyaping.example, no username/password required. 5) If on 5G, try switching to 4G in phone settings to test. 6) Check your SIM is properly seated. If issues persist, tell Ask Moya Ping your location and device model and it will log a network support ticket for you."
+  },
+  {
+    "id": 10,
+    "category": "network",
+    "title": "Moya Ping Speed and Performance",
+    "content": "Typical Moya Ping network speeds: 4G LTE: 20-50 Mbps download, 10-20 Mbps upload. 5G: 150-400 Mbps download, 30-80 Mbps upload. Speeds vary by location, time of day, device, and network congestion. Peak hours (6pm-10pm) may see reduced speeds. Moya Ping does not throttle based on plan type -- all customers get full network speeds until data is depleted. Speed tests can be run in the Moya Ping app under Network > Speed Test."
+  },
+  {
+    "id": 11,
+    "category": "device",
+    "title": "Moya Ping SIM Card Information",
+    "content": "Moya Ping SIM cards are available as: Standard SIM (free at any Moya Ping store), eSIM (activate via app, available for iPhone XR and newer, Samsung S20 and newer, Google Pixel 3 and newer). RICA registration is required by law -- bring your SA ID or passport and proof of address to any Moya Ping store, or complete RICA online via the app with a selfie and ID photo. SIM swap: visit any store with your ID, or call 0800-MOYA. A 24-hour cooling period applies after SIM swap for security."
+  },
+  {
+    "id": 12,
+    "category": "device",
+    "title": "Moya Ping Device Compatibility",
+    "content": "Moya Ping works with any unlocked GSM device supporting bands: 4G LTE: B1 (2100), B3 (1800), B7 (2600), B28 (700). 5G: n78 (3500). Most devices sold in South Africa are compatible. To check: dial *#06# to verify your IMEI, then enter it at moyaping.example/check-device. Moya Ping also sells devices on contract -- see current offers at moyaping.example/devices. Device financing available with 0% interest on 24-month contracts for qualifying customers."
+  },
+  {
+    "id": 13,
+    "category": "device",
+    "title": "Moya Ping Number Porting (MNP)",
+    "content": "Keep your existing number when switching to Moya Ping. Port your number by: 1) Get a Moya Ping SIM or eSIM. 2) In the app, go to My Account > Port My Number. 3) Enter your current number and network. 4) Provide your porting PIN (dial *130*0# on your old network to get it). 5) Porting completes within 24 hours, usually within 2-4 hours. You'll receive an SMS when the port is complete. Your old SIM will stop working at that point."
+  },
+  {
+    "id": 14,
+    "category": "roaming",
+    "title": "Moya Ping International Roaming",
+    "content": "Moya Ping roaming is available in 120+ countries. Roaming must be activated before travel: Moya Ping app > Settings > Roaming > Enable. Standard roaming rates: Data R5/MB, calls R8/min, SMS R3/message. Roaming bundles recommended: Africa bundle (R199/week, 2GB + 60min), Europe/Americas bundle (R399/week, 3GB + 90min), Global bundle (R599/week, 5GB + 120min). Roaming bundles auto-activate on arrival. Default roaming spend cap is R1000 -- adjust in app."
+  },
+  {
+    "id": 15,
+    "category": "roaming",
+    "title": "Moya Ping African Roaming Partners",
+    "content": "Moya Ping has preferential roaming agreements across Africa. Partner networks: Nigeria (MTN, Airtel), Kenya (Safaricom), Ghana (MTN), Tanzania (Vodacom), Mozambique (Vodacom), Botswana (Mascom), Namibia (MTC), Zimbabwe (Econet), Zambia (MTN). On partner networks: Data R2/MB, calls R4/min, SMS R1.50. The Africa roaming bundle at R199/week applies automatically on partner networks. Wi-Fi calling works on all roaming networks for calls back to SA at local rates."
+  },
+  {
+    "id": 16,
+    "category": "refunds",
+    "title": "Moya Ping Refund Policy",
+    "content": "Moya Ping refund requests can be submitted through Ask Moya Ping (WhatsApp, Telegram, or web chat). Eligible scenarios: duplicate payments, billing errors, service outage credits (pro-rata if outage exceeds 4 hours), and unused data on cancellation. All refund requests are reviewed by a Moya Ping team member before processing -- Ask Moya Ping will gather your details and submit the request, but a human agent must approve the refund. Refunds under R500 are typically approved within 2 hours. Refunds over R500 require senior review and may take up to 48 hours. Refunds are issued to the original payment method. Cash payments refunded via EFT -- provide banking details when requesting."
+  },
+  {
+    "id": 17,
+    "category": "refunds",
+    "title": "Moya Ping Contract Cancellation",
+    "content": "To cancel your Moya Ping contract: Prepaid -- no cancellation needed, simply stop recharging. Contract -- submit cancellation request via app, email (cancel@moyaping.example), or in-store. 30-day notice period applies. Early termination fee: remaining months x 75% of monthly fee. Example: 8 months remaining on R399 plan = 8 x R299.25 = R2,394. Device balance (if applicable) becomes immediately due. Final bill issued within 14 days of cancellation. Number can be ported out before or during notice period."
+  },
+  {
+    "id": 18,
+    "category": "refunds",
+    "title": "Moya Ping Dispute Resolution",
+    "content": "If you disagree with a charge on your account: 1) Tell Ask Moya Ping -- describe the charge you're disputing and the chatbot will pull up your recent transactions. 2) Ask Moya Ping will prepare a dispute summary and submit a refund request on your behalf. 3) A Moya Ping team member reviews the request and approves or requests more information -- you'll be notified in the same chat. 4) Simple disputes are typically resolved within 2 hours; complex cases within 48 hours. 5) All disputes must be raised within 60 days of the charge. 6) If unsatisfied with the outcome, escalate to the Moya Ping Ombudsman at ombudsman@moyaping.example or ICASA Consumer Affairs at complaints@icasa.org.za."
+  },
+  {
+    "id": 19,
+    "category": "chatbot",
+    "title": "About Ask Moya Ping -- Our AI Assistant",
+    "content": "Ask Moya Ping is our AI-powered customer service assistant available 24/7 on WhatsApp (+27 60 123 4567), Telegram (@AskMoyaPing), and our website (moyaping.example/chat). Ask Moya Ping can help with: checking your balance and data usage, buying data bundles and add-ons, troubleshooting network issues, answering plan and pricing questions, processing simple account changes, and providing coverage information for your area. For complex issues, Ask Moya Ping will connect you with a human agent."
+  },
+  {
+    "id": 20,
+    "category": "chatbot",
+    "title": "Ask Moya Ping -- What It Can and Cannot Do",
+    "content": "Ask Moya Ping CAN: check balance, buy bundles, explain bills, troubleshoot connectivity, answer FAQ, update contact details, check coverage, explain plan features, provide store locations, and log support tickets. Ask Moya Ping CANNOT: process refunds over R500 (requires human approval), cancel contracts, perform SIM swaps (security requirement), make plan downgrades on contract, or access payment card details. When Ask Moya Ping can't help, it will transfer you to a human agent with your conversation history for a seamless handover."
+  },
+  {
+    "id": 21,
+    "category": "security",
+    "title": "Moya Ping Account Security",
+    "content": "Protect your Moya Ping account: Enable two-factor authentication (2FA) in the app under Settings > Security. Set a unique account PIN (required for call centre interactions). Moya Ping will NEVER ask for your full ID number, banking details, or OTPs via WhatsApp or SMS. Report suspicious activity immediately: WhatsApp 'FRAUD' to +27 60 123 4567 or call 0800-MOYA. SIM swap protection: a 24-hour cooling period applies, and you'll receive notifications on all registered contact methods."
+  },
+  {
+    "id": 22,
+    "category": "security",
+    "title": "Moya Ping Privacy and Data Protection",
+    "content": "Moya Ping complies with the Protection of Personal Information Act (POPIA). Your data rights: access your personal data, request corrections, request deletion (subject to legal retention requirements), object to direct marketing. Data handling: call records retained for 3 years (RICA requirement), billing data retained for 5 years, browsing data not logged or sold. To exercise your rights: email privacy@moyaping.example or use the Privacy Centre in the Moya Ping app."
+  },
+  {
+    "id": 23,
+    "category": "support",
+    "title": "Moya Ping Customer Support Channels",
+    "content": "For the fastest help, start with Ask Moya Ping -- our AI assistant available 24/7 on WhatsApp (+27 60 123 4567), Telegram (@AskMoyaPing), and moyaping.example/chat. Ask Moya Ping resolves most queries instantly and can escalate to a human agent if needed. Other support options: Phone: 0800-MOYA (6692), Mon-Fri 7am-9pm, Sat-Sun 8am-5pm. Email: support@moyaping.example (response within 24 hours). In-store: 85 stores nationwide, find your nearest at moyaping.example/stores. For business accounts: 0800-MOYA-BIZ or business@moyaping.example."
+  },
+  {
+    "id": 24,
+    "category": "support",
+    "title": "Moya Ping Store Locations -- Major Cities",
+    "content": "Moya Ping flagship stores: Johannesburg -- Sandton City Mall, Mall of Africa, Eastgate. Cape Town -- V&A Waterfront, Canal Walk, Cavendish Square. Durban -- Gateway Theatre, Pavilion Mall. Pretoria -- Menlyn Park, Brooklyn Mall. Bloemfontein -- Loch Logan Waterfront. Port Elizabeth -- Baywest Mall. All stores open Mon-Sat 9am-6pm, Sun 10am-4pm. Walk-in service available, or book an appointment at moyaping.example/book. Free Wi-Fi available in all stores."
+  },
+  {
+    "id": 25,
+    "category": "promotions",
+    "title": "Moya Ping Rewards Programme",
+    "content": "Moya Ping Rewards: Earn 1 point per R10 spent on any Moya Ping service. Redeem points for: data bundles (500 points = 1GB), airtime (1000 points = R50), device accessories, and partner discounts (Uber, Netflix, Spotify). Tier levels: Moya (0-5000 pts, 1x earn), Moya Gold (5000-15000 pts, 1.5x earn + birthday bonus data), Moya Platinum (15000+ pts, 2x earn + priority support + airport lounge access). Points expire after 12 months of inactivity. Check balance in app under Rewards."
+  },
+  {
+    "id": 26,
+    "category": "promotions",
+    "title": "Moya Ping Refer a Friend",
+    "content": "Refer friends to Moya Ping and both earn rewards. How it works: Share your unique referral code from the app (My Account > Refer a Friend). When your friend activates a Moya Ping SIM and makes their first recharge or payment, you both receive 2GB bonus data. Contract referrals: you receive R200 account credit, your friend receives R200 off their first bill. No limit on referrals. Top referrers each month win additional prizes. Referral code never expires."
+  },
+  {
+    "id": 27,
+    "category": "technical",
+    "title": "Moya Ping API and Developer Access",
+    "content": "Moya Ping offers APIs for business customers and developers. Available APIs: SMS gateway (bulk messaging, R0.15/SMS), USSD menus (interactive sessions), airtime distribution (dealer/reseller), and number verification. API documentation at developers.moyaping.example. Authentication via API key (request at business@moyaping.example). Rate limits: 100 requests/second standard, 1000/second enterprise. SDKs available for Python, Node.js, and Java. Sandbox environment available for testing."
+  },
+  {
+    "id": 28,
+    "category": "technical",
+    "title": "Moya Ping eSIM Technical Guide",
+    "content": "eSIM activation: 1) Ensure device supports eSIM (check moyaping.example/esim-devices). 2) Download Moya Ping app. 3) Go to Account > Activate eSIM. 4) Scan the QR code or enter activation code manually. 5) eSIM downloads and activates within 5 minutes. Dual SIM: eSIM can run alongside a physical SIM. You can set preferred SIM for data, calls, and SMS independently. Transfer eSIM to new device: deactivate on old device first, then re-activate on new device. Maximum 3 eSIM transfers per year."
+  },
+  {
+    "id": 29,
+    "category": "services",
+    "title": "Moya Ping Insurance and Device Protection",
+    "content": "Moya Ping Device Protect: covers accidental damage, theft, and liquid damage. Plans: Basic (R49/month, R500 excess, replacement within 48hrs), Premium (R99/month, R250 excess, replacement within 24hrs, includes screen repair). Cover starts immediately -- no waiting period. Claim via app: upload photos + police report (theft only). Maximum 2 claims per 12 months. Cover continues when travelling internationally. Cancel anytime with 30-day notice. Not available for devices over 3 years old."
+  },
+  {
+    "id": 30,
+    "category": "services",
+    "title": "Moya Ping Entertainment and Streaming",
+    "content": "Moya Ping Entertainment bundles: Stream+: R49/month for zero-rated Netflix (SD quality), Spotify, and Apple Music. Watch+: R99/month for zero-rated Netflix (HD), YouTube, and DStv Now. Game+: R79/month for zero-rated PlayStation Network, Xbox Live, and Steam downloads up to 50GB/month. All entertainment bundles are add-ons to any plan. Data used on supported streaming services does not count against your plan data. Available on all plans including prepaid."
+  },
+  {
+    "id": 31,
+    "category": "business",
+    "title": "Moya Ping Business Solutions",
+    "content": "Moya Ping for Business offers: Fleet management SIMs (R29/month, 500MB data, GPS tracking enabled), IoT SIMs (from R15/month, 100MB, static IP available), Business mobile plans (pooled data across employees, centralised billing, admin portal), and Fixed wireless broadband (R599/month unlimited, up to 100Mbps). All business plans include: dedicated account manager, priority support line, monthly usage reports, and volume discounts for 10+ SIMs. Contact business@moyaping.example or call 0800-MOYA-BIZ."
+  },
+  {
+    "id": 32,
+    "category": "business",
+    "title": "Moya Ping Enterprise and Wholesale",
+    "content": "Moya Ping Enterprise tier: for organisations with 50+ SIMs. Benefits: custom pricing based on volume, API access for SIM management and provisioning, MPLS and VPN integration options, dedicated fibre last-mile where available, and 24/7 enterprise support. Wholesale/MVNO: Moya Ping offers wholesale network access for MVNOs. Full network MVNO or light MVNO models available. Contact enterprise@moyaping.example for partnership discussions."
+  },
+  {
+    "id": 33,
+    "category": "faq",
+    "title": "Moya Ping Frequently Asked Questions -- General",
+    "content": "Q: How do I check my balance? A: Dial *123# or check in the Moya Ping app. Q: How do I buy data? A: Via the app, dial *123#, or WhatsApp 'DATA' to +27 60 123 4567. Q: What happens when my data runs out? A: You'll be throttled to 256kbps until your next billing cycle or top-up. Q: Can I use my SIM in a router? A: Yes, Moya Ping SIMs work in any unlocked LTE router. Q: How do I get my PUK code? A: Call 0800-MOYA with your ID number, or check in the app under My SIM."
+  },
+  {
+    "id": 34,
+    "category": "faq",
+    "title": "Moya Ping Frequently Asked Questions -- Billing",
+    "content": "Q: Why is my bill higher than expected? A: Check for out-of-bundle usage in your itemised bill. Common causes: international calls, premium SMS, or roaming charges. Q: Can I change my billing date? A: No, all bills are generated on the 1st. Q: What happens if I miss a payment? A: A 7-day grace period applies. After that, outgoing services are suspended (incoming calls still work). After 30 days, all services suspended. After 90 days, contract may be handed to collections."
+  },
+  {
+    "id": 35,
+    "category": "faq",
+    "title": "Moya Ping Frequently Asked Questions -- Technical",
+    "content": "Q: Why is my 5G not working? A: Ensure you're in a 5G coverage area, your device supports 5G, and 5G is enabled in phone settings. Q: Can I use Wi-Fi calling? A: Yes, enable in phone settings. Works on most modern smartphones. Q: Why are my calls dropping? A: This may indicate a coverage gap. Report via app under Network > Report Issue with your location. Q: How do I set up voicemail? A: Dial *121# to activate. Access voicemail by dialing 121. Q: Is VoLTE available? A: Yes, VoLTE is enabled by default on compatible devices for HD voice quality."
+  }
+]

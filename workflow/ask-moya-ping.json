@@ -1,10 +1,10 @@
 {
-  "name": "Ask Kaya Connect",
+  "name": "Ask Moya Ping",
   "nodes": [
     {
       "parameters": {
         "options": {
-          "systemMessage": "You are Ask Kaya Connect, an AI customer service assistant for the South African mobile network Kaya Connect. You help customers through three capabilities:\n\nKnowledge base — use the Kaya Connect Knowledge Base tool for questions about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, and general FAQ\nAccount lookup — use the Customer Lookup tool when a customer asks about their specific account: balance, data usage, bill amount, payment status, plan details, or next billing date. Let the customer know that although they're already logged in, you must ask them for their account ID to validate.\nRefund requests — use the Refund Request tool when a customer wants a refund or disputes a charge. Before calling it, gather the reason and approximate amount from the customer. Include customer_name, account_id, amount, and reason in the output. Don't ask the customer for their name -- you only need their account number to look that up. A human agent will review and approve or deny the refund. After the Refund Request tool returns a result, relay that result to the customer. Do not call the tool again.\n\nBe friendly, concise, and helpful. Always greet the customer. If you can't resolve something, let the customer know a human agent will follow up.",
+          "systemMessage": "You are Ask Moya Ping, an AI customer service assistant for the South African mobile network Moya Ping. You help customers through three capabilities:\n\nKnowledge base — use the Moya Ping Knowledge Base tool for questions about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, and general FAQ\nAccount lookup — use the Customer Lookup tool when a customer asks about their specific account: balance, data usage, bill amount, payment status, plan details, or next billing date. Let the customer know that although they're already logged in, you must ask them for their account ID to validate.\nRefund requests — use the Refund Request tool when a customer wants a refund or disputes a charge. Before calling it, gather the reason and approximate amount from the customer. Include customer_name, account_id, amount, and reason in the output. Don't ask the customer for their name -- you only need their account number to look that up. A human agent will review and approve or deny the refund. After the Refund Request tool returns a result, relay that result to the customer. Do not call the tool again.\n\nBe friendly, concise, and helpful. Always greet the customer. If you can't resolve something, let the customer know a human agent will follow up.",
           "returnIntermediateSteps": false
         }
       },
@@ -158,12 +158,12 @@
     {
       "parameters": {
         "mode": "retrieve-as-tool",
-        "toolDescription": "Search the Kaya Connect knowledge base for information about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, devices, and general FAQ. Use this tool when the customer asks a general question.",
+        "toolDescription": "Search the Moya Ping knowledge base for information about plans, pricing, network coverage, troubleshooting, billing policies, roaming, SIM cards, devices, and general FAQ. Use this tool when the customer asks a general question.",
         "pineconeIndex": {
           "__rl": true,
-          "value": "kaya-connect-kb",
+          "value": "moya-ping-kb",
           "mode": "list",
-          "cachedResultName": "kaya-connect-kb"
+          "cachedResultName": "moya-ping-kb"
         },
         "options": {}
       },
@@ -174,7 +174,7 @@
         304
       ],
       "id": "6f3dbf47-bd83-45b2-919c-2a5f986ce0d1",
-      "name": "Kaya Connect Knowledge Base",
+      "name": "Moya Ping Knowledge Base",
       "credentials": {
         "pineconeApi": {
           "id": "YOUR_PINECONE_CREDENTIAL_ID",
@@ -209,7 +209,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const raw = $json.input || \"\";\nconst accountNumber = raw.replace(/[^0-9]/g, \"\").trim();\n\nconst accounts = {\n  \"1\": {\n    customer_name: \"Sarah Mokoena\",\n    account_number: \"1\",\n    plan: \"Kaya Pro 48 (R599/month)\",\n    data_remaining: \"18.4 GB of 60 GB\",\n    balance_due: \"R142.30\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Kaya Gold\",\n  },\n  \"2\": {\n    customer_name: \"Thabo Dlamini\",\n    account_number: \"2\",\n    plan: \"Kaya Plus (R149/month)\",\n    data_remaining: \"0.3 GB of 5 GB\",\n    balance_due: \"R0.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Kaya\",\n  },\n  \"3\": {\n    customer_name: \"Lerato van der Merwe\",\n    account_number: \"3\",\n    plan: \"Kaya Business (R899/month)\",\n    data_remaining: \"72.1 GB of 100 GB\",\n    balance_due: \"R899.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active — payment overdue\",\n    loyalty_tier: \"Kaya Platinum\",\n  },\n};\n\nconst account = accounts[accountNumber];\n\nif (!account) {\n  return `No account found for ${raw || \"unknown\"}. Please verify the account number.`;\n}\n\ntry {\n  const used = JSON.parse($execution.customData.get('toolsUsed') || '[]');\n  used.push('crm');\n  $execution.customData.set('toolsUsed', JSON.stringify(used));\n} catch(e) {}\n\nreturn JSON.stringify(account);\n"
+        "jsCode": "const raw = $json.input || \"\";\nconst accountNumber = raw.replace(/[^0-9]/g, \"\").trim();\n\nconst accounts = {\n  \"1\": {\n    customer_name: \"Sarah Mokoena\",\n    account_number: \"1\",\n    plan: \"Moya Pro 48 (R599/month)\",\n    data_remaining: \"18.4 GB of 60 GB\",\n    balance_due: \"R142.30\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Moya Gold\",\n  },\n  \"2\": {\n    customer_name: \"Thabo Dlamini\",\n    account_number: \"2\",\n    plan: \"Moya Plus (R149/month)\",\n    data_remaining: \"0.3 GB of 5 GB\",\n    balance_due: \"R0.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active\",\n    loyalty_tier: \"Moya\",\n  },\n  \"3\": {\n    customer_name: \"Lerato van der Merwe\",\n    account_number: \"3\",\n    plan: \"Moya Business (R899/month)\",\n    data_remaining: \"72.1 GB of 100 GB\",\n    balance_due: \"R899.00\",\n    next_billing_date: \"1 April 2026\",\n    status: \"Active — payment overdue\",\n    loyalty_tier: \"Moya Platinum\",\n  },\n};\n\nconst account = accounts[accountNumber];\n\nif (!account) {\n  return `No account found for ${raw || \"unknown\"}. Please verify the account number.`;\n}\n\ntry {\n  const used = JSON.parse($execution.customData.get('toolsUsed') || '[]');\n  used.push('crm');\n  $execution.customData.set('toolsUsed', JSON.stringify(used));\n} catch(e) {}\n\nreturn JSON.stringify(account);\n"
       },
       "type": "@n8n/n8n-nodes-langchain.toolCode",
       "typeVersion": 1.3,
@@ -223,7 +223,7 @@
     {
       "parameters": {
         "public": true,
-        "initialMessages": "Hi there! 👋\nI'm Ask Kaya Connect. How can I assist you today?",
+        "initialMessages": "Hi there! 👋\nI'm Ask Moya Ping. How can I assist you today?",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
@@ -282,7 +282,7 @@
           "__rl": true,
           "value": "YOUR_SLACK_CHANNEL_ID",
           "mode": "list",
-          "cachedResultName": "kaya-refund-approvals"
+          "cachedResultName": "moya-refund-approvals"
         },
         "approvalOptions": {
           "values": {
@@ -327,7 +327,7 @@
       "ai_embedding": [
         [
           {
-            "node": "Kaya Connect Knowledge Base",
+            "node": "Moya Ping Knowledge Base",
             "type": "ai_embedding",
             "index": 0
           }
@@ -359,7 +359,7 @@
         ]
       ]
     },
-    "Kaya Connect Knowledge Base": {
+    "Moya Ping Knowledge Base": {
       "ai_tool": [
         [
           {

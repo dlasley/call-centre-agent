@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Kaya Connect knowledge base and load into Pinecone with OpenAI embeddings.
+"""Generate Moya Ping knowledge base and load into Pinecone with OpenAI embeddings.
 
 Usage:
     # Generate JSON only (no API calls):
@@ -9,7 +9,7 @@ Usage:
     OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk-... python3 kb/generate_kb.py --upload
 
     # Use a specific index name:
-    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk-... python3 kb/generate_kb.py --upload --index kaya-connect-kb
+    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk-... python3 kb/generate_kb.py --upload --index moya-ping-kb
 """
 
 import argparse
@@ -18,7 +18,7 @@ import os
 import sys
 from pathlib import Path
 
-KB_FILE = Path(__file__).parent / "kaya_connect_kb_articles.json"
+KB_FILE = Path(__file__).parent / "moya_ping_kb_articles.json"
 
 
 def load_articles() -> list[dict]:
@@ -198,10 +198,10 @@ def upload_to_pinecone(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Generate Kaya Connect KB for Pinecone")
+    parser = argparse.ArgumentParser(description="Generate Moya Ping KB for Pinecone")
     parser.add_argument("--json-only", action="store_true", help="Export articles as plain JSON (no embeddings)")
     parser.add_argument("--upload", action="store_true", help="Generate embeddings and upload to Pinecone")
-    parser.add_argument("--index", default="kaya-connect-kb", help="Pinecone index name")
+    parser.add_argument("--index", default="moya-ping-kb", help="Pinecone index name")
     parser.add_argument("--model", default="text-embedding-3-small", help="OpenAI embedding model")
     parser.add_argument("--cloud", default="aws", help="Pinecone serverless cloud (aws/gcp/azure)")
     parser.add_argument("--region", default="us-east-1", help="Pinecone serverless region")
@@ -215,7 +215,7 @@ def main():
     if args.json_only:
         output_dir = Path(args.output_dir)
         output_dir.mkdir(exist_ok=True)
-        generate_json_only(output_dir / "kaya_connect_kb_articles.json")
+        generate_json_only(output_dir / "moya_ping_kb_articles.json")
         return
 
     openai_key = os.environ.get("OPENAI_API_KEY")
