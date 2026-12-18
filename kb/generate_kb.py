@@ -6,10 +6,10 @@ Usage:
     python3 kb/generate_kb.py --json-only
 
     # Generate embeddings and upsert to Pinecone:
-    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk-... python3 kb/generate_kb.py --upload
+    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk_... python3 kb/generate_kb.py --upload
 
     # Use a specific index name:
-    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk-... python3 kb/generate_kb.py --upload --index moya-ping-kb
+    OPENAI_API_KEY=sk-... PINECONE_API_KEY=pcsk_... python3 kb/generate_kb.py --upload --index moya-ping-kb
 """
 
 import argparse
